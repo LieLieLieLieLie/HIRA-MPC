@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+# large regenerable training data
+results/models/demo_data.pt
+results/models/dyn_data.pt
+# logs and intermediate files
+results/models/*_log.txt
+results/models/*_stdout.txt
+results/models/*_stderr.txt
+results/models/main_*_results.json
+results/models/sweep_*_results.json
+results/mujoco_frames/
+results/numbers.tex

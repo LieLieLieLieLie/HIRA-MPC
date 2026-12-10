@@ -1,0 +1,26 @@
+\begin{table*}[!t]
+\centering
+\caption{Closed-loop results pooled over the 7 benchmark families (448 episodes per method). SR: success rate; SR$_{\rm shift}$: success rate over the six shifted families; CR: collision rate; RD: road-departure rate; RE: risk exposure; $d_{\min}$: minimum clearance; $\bar v$: average speed; E: traction energy; t$_{\rm c}$: wall-clock time per control step for a batch of 64 vehicles on one GPU. Best in bold, second best underlined.}
+\label{tab:main}
+\setlength{\tabcolsep}{3.2pt}\renewcommand{\arraystretch}{1.05}
+\footnotesize
+\begin{tabular}{lcccccccccc}
+\toprule
+Method & SR (\%)$\uparrow$ & SR$_{\rm shift}$ (\%)$\uparrow$ & CR (\%)$\downarrow$ & RD (\%)$\downarrow$ & RE (s)$\downarrow$ & $d_{\min}$ (m)$\uparrow$ & $\bar v$ (m/s)$\uparrow$ & Jerk (m/s$^3$)$\downarrow$ & E (kWh/100\,km)$\downarrow$ & t$_{\rm c}$ (ms)$\downarrow$ \\
+\midrule
+\textbf{HIRA-MPC (ours)} & \textbf{97.3} & \textbf{96.9} & 2.7 & \textbf{0.0} & \textbf{0.084} & 1.60 & 13.20 & 5.76 & 20.4 & 42.5 \\
+\midrule
+GuideFlow~\cite{liu2026guideflow} & 64.5 & 62.2 & 11.8 & 8.0 & 0.471 & 1.45 & 10.75 & 6.70 & \underline{2.1} & 99.9 \\
+BridgeDrive~\cite{liu2026bridgedrive} & 24.6 & 21.1 & 58.3 & 8.5 & 1.494 & 0.15 & 9.24 & 4.78 & 13.6 & \underline{3.7} \\
+DiffusionDrive~\cite{liao2025diffusiondrive} & 47.1 & 42.4 & 37.3 & \underline{0.4} & 1.040 & 0.75 & 11.25 & 5.10 & 14.8 & \textbf{2.1} \\
+Diffusion Planner~\cite{zheng2025diffusionplanner} & 68.3 & 64.6 & 17.0 & \underline{0.4} & 0.682 & 1.36 & 13.09 & 4.67 & 17.4 & 92.8 \\
+DIAL-MPC~\cite{xue2025dialmpc} & 85.5 & 83.1 & 4.2 & 10.3 & 0.345 & \underline{1.86} & \textbf{14.13} & 8.04 & 20.2 & 83.8 \\
+MBD~\cite{pan2024mbd} & 78.3 & 74.7 & 4.7 & 14.1 & 0.435 & 1.80 & 12.03 & 4.51 & \textbf{0.3} & 105.3 \\
+TD-MPC2~\cite{hansen2024tdmpc2} & 68.8 & 64.1 & 17.6 & 6.7 & 0.775 & 0.94 & 12.72 & \textbf{3.32} & 13.5 & 14.2 \\
+DRF~\cite{kolekar2020drf} & 77.0 & 76.0 & 23.0 & \textbf{0.0} & 0.602 & 0.93 & 13.20 & \underline{4.30} & 14.6 & 9.0 \\
+DCBF-MPC~\cite{zeng2021dcbf} & 85.5 & 83.1 & \underline{2.0} & 12.3 & 0.287 & 1.82 & 13.84 & 9.29 & 17.6 & 23.1 \\
+RAMPC~\cite{kohler2021rampc} & \underline{88.8} & \underline{87.0} & 2.2 & 8.3 & \underline{0.279} & \textbf{2.00} & 13.74 & 9.51 & 18.7 & 24.2 \\
+Neural-Fly~\cite{oconnell2022neuralfly} & 86.8 & 84.6 & \textbf{1.6} & 11.4 & \underline{0.279} & 1.84 & \underline{13.90} & 9.20 & 17.3 & 33.2 \\
+\bottomrule
+\end{tabular}
+\end{table*}

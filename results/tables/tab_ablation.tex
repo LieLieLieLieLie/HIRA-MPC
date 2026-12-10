@@ -1,0 +1,26 @@
+\begin{table*}[!t]
+\centering
+\caption{Ablation study: success rate (\%) on each benchmark family and at the most severe level of each shift sweep ($\mu=0.32$, maximum sensor degradation, $3\times$ actuator lag), together with the column-averaged success rate, risk exposure (s), and RMS jerk (m/s$^3$). Each variant removes or replaces one mechanism of HIRA-MPC. Best in bold, second best underlined.}
+\label{tab:ablation}
+\setlength{\tabcolsep}{2.6pt}\footnotesize
+\begin{tabular}{lccccccccccccc}
+\toprule
+ & \multicolumn{7}{c}{Benchmark families} & \multicolumn{3}{c}{Severe shift} & \multicolumn{3}{c}{Mean over columns} \\
+\cmidrule(lr){2-8}\cmidrule(lr){9-11}\cmidrule(lr){12-14}
+Variant & Nom. & Low-$\mu$ & Payl. & Sens. & Pop. & Task & Comp. & $\mu{=}0.32$ & Sens.$^{\max}$ & Lag$^{\max}$ & SR$\uparrow$ & RE$\downarrow$ & Jerk$\downarrow$ \\
+\midrule
+\textbf{HIRA-MPC (full)} & \textbf{100.0} & \textbf{100.0} & \textbf{100.0} & \textbf{100.0} & \underline{93.8} & \textbf{100.0} & \textbf{84.7} & \textbf{100.0} & \textbf{100.0} & \textbf{100.0} & \textbf{97.8} & 0.111 & 6.37 \\
+\midrule
+w/o multimodal field (object list) & \textbf{100.0} & \textbf{100.0} & \textbf{100.0} & \underline{37.5} & 79.5 & \textbf{100.0} & 1.1 & \textbf{100.0} & 40.6 & \textbf{100.0} & 75.9 & \textbf{0.092} & 6.49 \\
+w/o physical transport (static field) & \underline{75.0} & 68.8 & 95.8 & \textbf{100.0} & 25.6 & \underline{79.2} & 27.3 & \underline{84.4} & \textbf{100.0} & 93.8 & 75.0 & 0.565 & 6.79 \\
+w/o learned transport residual & \textbf{100.0} & \textbf{100.0} & \textbf{100.0} & \textbf{100.0} & \textbf{94.9} & \textbf{100.0} & 80.1 & \textbf{100.0} & \textbf{100.0} & \textbf{100.0} & 97.5 & \underline{0.097} & 6.58 \\
+w/o level-set corridor & \textbf{100.0} & \textbf{100.0} & \textbf{100.0} & \textbf{100.0} & 92.0 & \textbf{100.0} & 80.7 & \textbf{100.0} & \textbf{100.0} & \textbf{100.0} & 97.3 & 0.144 & 6.41 \\
+w/o online adaptation & \textbf{100.0} & \underline{97.9} & \textbf{100.0} & \textbf{100.0} & 90.3 & \textbf{100.0} & 76.1 & \textbf{100.0} & \textbf{100.0} & \textbf{100.0} & 96.4 & 0.136 & \underline{5.54} \\
+w/o cross-modal TTA & \textbf{100.0} & \textbf{100.0} & \textbf{100.0} & \textbf{100.0} & 93.2 & \textbf{100.0} & 83.0 & \textbf{100.0} & \textbf{100.0} & \textbf{100.0} & \underline{97.6} & 0.125 & 6.04 \\
+w/o predict-correct fusion & \textbf{100.0} & \textbf{100.0} & \underline{97.9} & \textbf{100.0} & 86.4 & \textbf{100.0} & \underline{83.5} & \textbf{100.0} & \textbf{100.0} & \textbf{100.0} & 96.8 & \textbf{0.092} & 6.63 \\
+w/o L4 safety filter & \textbf{100.0} & \textbf{100.0} & \textbf{100.0} & \textbf{100.0} & 64.8 & \textbf{100.0} & 50.0 & \textbf{100.0} & \textbf{100.0} & \underline{96.9} & 91.2 & 0.187 & \textbf{5.49} \\
+w/o event-triggered replanning & \textbf{100.0} & \textbf{100.0} & \textbf{100.0} & \textbf{100.0} & 89.8 & \textbf{100.0} & 83.0 & \textbf{100.0} & \textbf{100.0} & \textbf{100.0} & 97.3 & 0.106 & 6.37 \\
+uniform 5 Hz execution & \textbf{100.0} & \textbf{100.0} & \textbf{100.0} & \textbf{100.0} & 92.6 & \textbf{100.0} & 80.7 & \textbf{100.0} & \underline{98.4} & \textbf{100.0} & 97.2 & 0.103 & 5.82 \\
+\bottomrule
+\end{tabular}
+\end{table*}
